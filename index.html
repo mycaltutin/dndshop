@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Alejo Internet Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .web-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .web-nav .logo {
+            height: 60px;
+        }
+
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .web-nav h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            color: #FF6000;
+            letter-spacing: 0.5px;
+        }
+
+        .web-nav .tagline {
+            font-size: 11px;
+            font-weight: 500;
+            color: #FF6000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #FF6000;
+        }
+
+        #home {
+            display: block;
+            min-height: 100vh;
+            background-color: #E8E8E8;
+            padding-top: 90px;
+        }
+
+        #gaming-gears {
+            display: none;
+            min-height: 100vh;
+            background-color: #E8E8E8;
+            padding-top: 90px;
+        }
+
+        .banner {
+            width: 100%;
+            min-height: 100vh;
+            background: #E8E8E8;
+            color: #000000;
+            display: grid;
+            grid-template-columns: 1fr 2px 1fr;
+            align-items: center;
+            padding: 60px 80px;
+            gap: 60px;
+            margin-bottom: 0;
+        }
+
+        .banner-left {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .banner-welcome {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .banner-title {
+            font-size: 96px;
+            font-weight: 800;
+            line-height: 1;
+            color: #FF6000;
+            text-transform: uppercase;
+        }
+
+        .banner-subtitle {
+            font-size: 54px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-transform: uppercase;
+            margin-top: -10px;
+        }
+
+        .banner-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .banner-tag {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid #000000;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .banner-tag:active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .banner-tag.orange {
+            background: #FF6000;
+            color: white;
+            border-color: #FF6000;
+        }
+
+        .banner-tag.orange:hover {
+            background: #FF7A33;
+            border-color: #FF7A33;
+        }
+
+        .banner-tag.black {
+            background: #000000;
+            color: white;
+        }
+
+        .banner-tag.black:hover {
+            background: #333333;
+        }
+
+        .banner-tag.white {
+            background: rgb(201, 201, 201);
+            color: #000000;
+        }
+
+        .banner-tag.white:hover {
+            background: #000000;
+            color: white;
+        }
+
+        .banner-description {
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 500px;
+            text-align: justify;
+            margin-top: 20px;
+        }
+
+        .banner-divider {
+            width: 8px;
+            height: 100%;
+            background: #FF6000;
+            min-height: 400px;
+            border-radius: 50px;  
+        }
+
+        .banner-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .banner-logo {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+        }
+
+        .gears-section {
+            background-color: #FFFFFF;
+            padding: 80px 40px;
+        }
+
+        .gears-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #FF6000;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .gears-section p {
+            text-align: center;
+            color: #666666;
+            font-size: 16px;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gears-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gear-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gear-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(255, 96, 0, 0.2);
+        }
+
+        .gear-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #E8E8E8 0%, #F4F4F4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gear-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gear-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #FF6000;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .gear-info {
+            padding: 20px;
+        }
+
+        .gear-category {
+            font-size: 12px;
+            color: #FF6000;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .gear-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .gear-specs {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .gear-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #FF6000;
+            margin-bottom: 15px;
+        }
+
+        .gear-btn {
+            width: 100%;
+            padding: 12px;
+            background: #000000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gear-btn:hover {
+            background: #FF6000;
+        }
+
+        footer.footer {
+            background-color: #FF6000;
+            color: white;
+            text-align: center;
+            padding: 5px 0;
+            margin-top: 0;
+            font-family: 'Montserrat';
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        footer.footer p {
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+        /* Tablet screens */
+        @media (max-width: 1024px) {
+            .web-nav {
+                padding: 15px 30px;
+            }
+
+            .banner {
+                grid-template-columns: 1fr;
+                padding: 40px 40px;
+                gap: 40px;
+            }
+
+            .banner-divider {
+                width: 100%;
+                height: 4px;
+                min-height: 4px;
+            }
+
+            .banner-title {
+                font-size: 72px;
+            }
+
+            .banner-subtitle {
+                font-size: 42px;
+            }
+
+            .banner-right {
+                padding: 20px;
+            }
+
+            .banner-logo {
+                max-width: 400px;
+            }
+
+            .gears-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+
+        /* Mobile screens */
+        @media (max-width: 768px) {
+            .web-nav {
+                padding: 15px 20px;
+            }
+
+            .web-nav .logo {
+                height: 45px;
+            }
+
+            .web-nav h2 {
+                font-size: 16px;
+            }
+
+            .web-nav .tagline {
+                font-size: 9px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .banner {
+                padding: 30px 30px;
+                gap: 30px;
+            }
+
+            .banner-title {
+                font-size: 56px;
+            }
+
+            .banner-subtitle {
+                font-size: 32px;
+            }
+
+            .banner-description {
+                font-size: 14px;
+            }
+
+            .banner-tag {
+                padding: 8px 18px;
+                font-size: 12px;
+            }
+
+            .gears-section {
+                padding: 60px 30px;
+            }
+
+            .gears-section h2 {
+                font-size: 38px;
+            }
+
+            .gears-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Small mobile screens */
+        @media (max-width: 480px) {
+            .web-nav {
+                padding: 12px 15px;
+                flex-wrap: wrap;
+            }
+
+            .web-nav .logo {
+                height: 35px;
+            }
+
+            .web-nav h2 {
+                font-size: 14px;
+            }
+
+            .web-nav .tagline {
+                font-size: 7px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            #home, #gaming-gears {
+                padding-top: 80px;
+            }
+
+            .banner {
+                padding: 20px 15px;
+                gap: 25px;
+                min-height: auto;
+            }
+
+            .banner-welcome {
+                font-size: 12px;
+            }
+
+            .banner-title {
+                font-size: 36px;
+            }
+
+            .banner-subtitle {
+                font-size: 20px;
+            }
+
+            .banner-description {
+                font-size: 13px;
+                text-align: left;
+            }
+
+            .banner-tags {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .banner-tag {
+                padding: 6px 14px;
+                font-size: 11px;
+            }
+
+            .banner-logo {
+                max-width: 250px;
+            }
+
+            .gears-section {
+                padding: 40px 15px;
+            }
+
+            .gears-section h2 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .gears-section p {
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .gears-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gear-image {
+                height: 200px;
+            }
+
+            .gear-info {
+                padding: 15px;
+            }
+
+            .gear-name {
+                font-size: 16px;
+            }
+
+            .gear-specs {
+                font-size: 12px;
+            }
+
+            .gear-price {
+                font-size: 20px;
+            }
+
+            .gear-btn {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            footer.footer p {
+                font-size: 13px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 360px) {
+            .web-nav h2 {
+                font-size: 12px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .banner-title {
+                font-size: 30px;
+            }
+
+            .banner-subtitle {
+                font-size: 18px;
+            }
+
+            .gears-section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="web-nav">
+        <div class="logo-section">
+            <img src="image/ac.png" alt="ALC Logo" class="logo">
+            <div class="logo-text-container">
+                <h2>ALEJO INTERNET CAFE</h2>
+                <div class="tagline">CONNECT PLAY CREATE</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="showHome(event)">Home</a>
+            <a href="#" onclick="showGamingGears(event)">Gaming Gears</a>
+            <a href="#" onclick="showContactUs(event)">Contact Us</a>
+        </div>
+    </nav>
+
+    <div id="home">
+        <div class="banner">
+            <div class="banner-left">
+                <div class="banner-welcome">WELCOME TO ALEJO INTERNET CAFE</div>
+                <div class="banner-title">CONNECT</div>
+                <div class="banner-subtitle">PLAY CREATE</div>
+                <div class="banner-tags">
+                    <div class="banner-tag orange">GAMING</div>
+                    <div class="banner-tag black">GEARS</div>
+                    <div class="banner-tag white">COMMUNITY</div>
+                </div>
+                <p class="banner-description">
+                    Your ultimate destination for gaming, esports, and digital entertainment. Experience high-performance gaming systems, fast internet connectivity, and a vibrant community of players. Whether you're a casual gamer or competitive esports athlete, we provide the perfect environment to , connect, play and create.
+                </p>
+            </div>
+            <div class="banner-divider"></div>
+            <div class="banner-right">
+                <img src="image/ac.png" alt="AIC Logo" class="banner-logo">
+            </div>
+        </div>
+    </div>
+
+    <div id="gaming-gears">
+        <section class="gears-section">
+            <h2>GAMING GEARS</h2>
+            <p>Discover our premium collection of gaming equipment designed for peak performance</p>
+            
+            <div class="gears-grid">
+                <div class="gear-card">
+                    <div class="gear-image">
+                        <span class="gear-badge">Hot</span>
+                        <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&q=80" alt="Gaming Keyboard">
+                    </div>
+                    <div class="gear-info">
+                        <div class="gear-category">Keyboard</div>
+                        <div class="gear-name">Mechanical RGB Gaming Keyboard</div>
+                        <div class="gear-specs">Cherry MX Switches • RGB Backlight • Aluminum Frame</div>
+                        <div class="gear-price">₱3,499</div>
+                        <button class="gear-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="gear-card">
+                    <div class="gear-image">
+                        <span class="gear-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&q=80" alt="Gaming Mouse">
+                    </div>
+                    <div class="gear-info">
+                        <div class="gear-category">Mouse</div>
+                        <div class="gear-name">Pro Gaming Mouse 16000 DPI</div>
+                        <div class="gear-specs">16000 DPI • 7 Programmable Buttons • RGB</div>
+                        <div class="gear-price">₱1,899</div>
+                        <button class="gear-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="gear-card">
+                    <div class="gear-image">
+                        <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&q=80" alt="Gaming Headset">
+                    </div>
+                    <div class="gear-info">
+                        <div class="gear-category">Headset</div>
+                        <div class="gear-name">7.1 Surround Gaming Headset</div>
+                        <div class="gear-specs">Virtual 7.1 • Noise Cancelling Mic • USB</div>
+                        <div class="gear-price">₱2,299</div>
+                        <button class="gear-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="gear-card">
+                    <div class="gear-image">
+                        <span class="gear-badge">Hot</span>
+                        <img src="https://images.unsplash.com/photo-1614624532983-4ce03382d63d?w=400&q=80" alt="Gaming Monitor">
+                    </div>
+                    <div class="gear-info">
+                        <div class="gear-category">Monitor</div>
+                        <div class="gear-name">27" 144Hz Gaming Monitor</div>
+                        <div class="gear-specs">2560x1440 • 1ms Response • FreeSync</div>
+                        <div class="gear-price">₱12,999</div>
+                        <button class="gear-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="gear-card">
+                    <div class="gear-image">
+                        <img src="https://images.unsplash.com/photo-1598550473359-433795503a0f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Gaming Chair">
+                    </div>
+                    <div class="gear-info">
+                        <div class="gear-category">Chair</div>
+                        <div class="gear-name">Ergonomic Gaming Chair</div>
+                        <div class="gear-specs">Adjustable Armrests • Lumbar Support • P    U Leather</div>
+                        <div class="gear-price">₱8,499</div>
+                        <button class="gear-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="gear-card">
+                    <div class="gear-image">
+                        <span class="gear-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1629429407756-446d66f5b24e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Webcam">
+                    </div>
+                    <div class="gear-info">
+                        <div class="gear-category">Webcam</div>
+                        <div class="gear-name">4K Streaming Webcam</div>
+                        <div class="gear-specs">4K 30fps • Auto Focus • Built-in Mic</div>
+                        <div class="gear-price">₱4,799</div>
+                        <button class="gear-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Alejo Internet Cafe. All rights reserved.</p>    
+        </div>
+    </footer>
+
+    <script>
+        function showHome(event) {
+            event.preventDefault();
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('gaming-gears').style.display = 'none';
+        }
+
+        function showGamingGears(event) {
+            event.preventDefault();
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('gaming-gears').style.display = 'block';
+        }
+
+        function showContactUs(event) {
+            event.preventDefault();
+            alert('Contact Us section would open here.');
+        }
+    </script>
+</body>
+</html>
